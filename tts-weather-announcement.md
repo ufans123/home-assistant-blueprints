@@ -109,6 +109,6 @@ https://github.com/ufans123/home-assistant-blueprints/blob/main/tts_weather_anno
 ## Changelog
 | Version | Date | Summary of Changes |
 | :--- | :--- | :--- |
-| **v1.2** | 2026-12-14 | <ul><li>Fix contradictory rain message.</li><li>Safe dictionary lookups: Switched today_forecast.templow and today_forecast.precipitation_probability to .get(...) so integrations that omit those keys won't break the automation</li><li> Natural TTS phrasing "partlycloudy" to "partly cloudy"</li>  |
+| **v1.2** | 2026-12-14 | 1. Fix contradictory rain message.<br>2. Safe dictionary lookups: Switched today_forecast.templow and today_forecast.precipitation_probability to .get(...) so integrations that omit those keys won't break the automation<br>3. Natural TTS phrasing "partlycloudy" to "partly cloudy"</li>  |
 | **v1.1** | 2026-11-08 | Added explicit condition check for `exceptional` weather state to announce severe weather warnings cleanly. (not confirmed) |
 | **v1.0** | 2026-11-03 | Initial release |
