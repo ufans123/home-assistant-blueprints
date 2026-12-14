@@ -2,7 +2,7 @@
 
 [![Open your Home Assistant instance and show the blueprint import dialog with a specific blueprint pre-filled.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fufans123%2Fhome-assistant-blueprints%2Fblob%2Fmain%2Ftts_weather_announcement.yaml)
 
-> **Version:** 1.1 | **Updated:** 2026-11-08 | [← Back to Main Blueprints Repository](README.md)
+> **Version:** 1.2 | **Updated:** 2026-12-13 | [← Back to Main Blueprints Repository](README.md)
 
 A flexible, reusable Home Assistant blueprint that reads out a detailed daily weather report over text-to-speech with dynamic time-of-day greetings, real-time conditions, conditional high/low temperatures, exceptional weather checks, precipitation chances, integrated volume control, and optional pre/post automation action hooks.
 
@@ -109,5 +109,6 @@ https://github.com/ufans123/home-assistant-blueprints/blob/main/tts_weather_anno
 ## Changelog
 | Version | Date | Summary of Changes |
 | :--- | :--- | :--- |
+| **v1.2** | 2026-12-14 | <ul><li>Fix contradictory rain message.</li><li>Safe dictionary lookups: Switched today_forecast.templow and today_forecast.precipitation_probability to .get(...) so integrations that omit those keys won't break the automation</li><li> Natural TTS phrasing "partlycloudy" to "partly cloudy"</li>  |
 | **v1.1** | 2026-11-08 | Added explicit condition check for `exceptional` weather state to announce severe weather warnings cleanly. (not confirmed) |
 | **v1.0** | 2026-11-03 | Initial release |
