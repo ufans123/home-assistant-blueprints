@@ -5,7 +5,7 @@ blueprint:
     current conditions, conditional high/low temperatures, severe weather checks, precipitation chance, 
     volume control, and optional pre/post automation actions.
 
-    **Version:** v1.1
+    **Version:** v1.2
   domain: automation
   source_url: https://github.com/ufans123/home-assistant-blueprints/blob/main/tts_weather_announcement.yaml
   author: Ufans123
@@ -126,17 +126,28 @@ action:
           Good evening!
         {% endif %}
 
-      # Current conditions from entity state
-      current_state: "{{ states(weather_id) | replace('_', ' ') }}"
+      # Clean up Home Assistant weather condition strings for natural TTS
+      condition_map:
+        partlycloudy: "partly cloudy"
+        clear-night: "clear"
+        lightning-rainy: "thunderstorms"
+        snowy-rainy: "wintry mix"
+      raw_current: "{{ states(weather_id) }}"
+      current_state: "{{ condition_map.get(raw_current, raw_current | replace('_', ' ') | replace('-', ' ')) }}"
       current_temp: "{{ state_attr(weather_id, 'temperature') }}"
       current_humidity: "{{ state_attr(weather_id, 'humidity') }}"
 
-      # Extract forecast attributes cleanly
+      # Extract forecast attributes safely using .get()
       today_forecast: "{{ forecast_data[weather_id].forecast[0] }}"
-      temp_high: "{{ today_forecast.temperature }}"
-      temp_low: "{{ today_forecast.templow }}"
-      condition: "{{ today_forecast.condition | replace('_', ' ') }}"
-      pop: "{{ today_forecast.precipitation_probability if today_forecast.precipitation_probability is not none else 0 }}"
+      temp_high: "{{ today_forecast.get('temperature') }}"
+      temp_low: "{{ today_forecast.get('templow') }}"
+      raw_forecast_cond: "{{ today_forecast.get('condition', '') }}"
+      condition: "{{ condition_map.get(raw_forecast_cond, raw_forecast_cond | replace('_', ' ') | replace('-', ' ')) }}"
+      
+      # Keep pop as None if unsupported by the integration, rather than defaulting to 0
+      pop: "{{ today_forecast.get('precipitation_probability') }}"
+      wet_conditions: ['rainy', 'pouring', 'lightning-rainy', 'snowy', 'snowy-rainy', 'hail']
+      is_currently_wet: "{{ raw_current in wet_conditions or raw_forecast_cond in wet_conditions }}"
 
   # 5. Speak the announcement with dynamic temperature and condition phrasing
   - action: tts.speak
@@ -146,10 +157,11 @@ action:
       cache: true
       media_player_entity_id: !input target_media_player
       message: >-
-        {{ greeting }} Currently, it is {{ current_state }} and {{ current_temp }} degrees outside with {{ current_humidity }} percent humidity.
-        {% if condition == 'exceptional' %}
+        {{ greeting }} Currently, it is {{ current_state }} and {{ current_temp }} degrees outside
+        {%- if current_humidity is not none %} with {{ current_humidity }} percent humidity{% endif %}.
+        {% if raw_forecast_cond == 'exceptional' %}
           Attention: Exceptional weather conditions are reported for today.
-        {% else %}
+        {% elif condition %}
           Today's forecast calls for {{ condition }}.
         {% endif %}
         {% if temp_high is not none and temp_low is not none %}
@@ -159,9 +171,9 @@ action:
         {% elif temp_high is not none and temp_low is none %}
           Expect a high of {{ temp_high }} degrees.
         {% endif %}
-        {% if pop | int > 0 %}
-          There is a {{ pop }} percent chance of precipitation today.
-        {% else %}
+        {% if pop is not none and (pop | int) > 0 %}
+          There is a {{ pop | int }} percent chance of precipitation today.
+        {% elif pop is not none and (pop | int) == 0 and not is_currently_wet %}
           There is no significant chance of rain today.
         {% endif %}
 
