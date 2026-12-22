@@ -2,11 +2,11 @@
 
 [![Open your Home Assistant instance and show the blueprint import dialog with a specific blueprint pre-filled.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fufans123%2Fhome-assistant-blueprints%2Fblob%2Fmain%2Fspotify_player_speaker_selection.yaml)
 
-> **Version:** 2.0 | **Release Date:** 2026-12-21 | [← Back to Main Blueprints Repository](README.md)
+> **Version:** 2.0 | **Release Date:** NA | [← Back to Main Blueprints Repository](README.md)
 
 A clean, flexible Spotify automation blueprint for Home Assistant driven by two `input_select` helpers—one for choosing your music (playlists, albums, artists, or tracks) and one for selecting your active speaker or speaker group. Dynamically route playback to any mapped speaker from dashboard dropdowns or quick-action buttons without creating separate automations for every room or playlist.
 
-> **Compatibility Note:** This is a new companion version and is **not compatible with V1**, as the target speaker or speaker group is now chosen dynamically via an `input_select` helper rather than a fixed entity, changing the underlying logic.
+> **Compatibility Note:** This is a new version and is **not compatible with V1**, as the target speaker or speaker group is now chosen dynamically via an `input_select` helper rather than a fixed entity, changing the underlying logic.
 
 ## Prerequisites
 
