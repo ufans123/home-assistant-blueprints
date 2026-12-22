@@ -1,4 +1,4 @@
-# XXXSpotify: Play Playlist, Album, or Artist V2 (Mapped Speakers)
+# Spotify: Play Playlist, Album, or Artist V2 (Mapped Speakers)
 
 [![Open your Home Assistant instance and show the blueprint import dialog with a specific blueprint pre-filled.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fufans123%2Fhome-assistant-blueprints%2Fblob%2Fmain%2Fspotify_player_speaker_selection.yaml)
 
@@ -22,7 +22,6 @@ Before setting up this blueprint, make sure you have the following ready:
 - **Multi-Room Dashboard Jukebox:** Pair a music dropdown with a speaker selector dropdown (or quick-tap buttons using cards like `custom:bubble-card` or `custom:lcards-select-menu`) to launch and move Spotify playback between rooms on the fly.
 - **Single-Automation Library & Speaker Management:** Manage dozens of playlists, albums, artists, and tracks—along with all your speakers and groups—inside a single automation. Adding new music or speakers only requires updating the helper and pasting the link or entity ID into the corresponding map.
 - **Multiple Dropdown Lists:** If you want multiple music dropdowns (for example, one for Moods and one for Artists), create another instance of the automation and reuse the same **Speaker or Group Dropdown Helper**.
-- **Hands-Free Routines & Voice Control:** Trigger playback from morning routines, bedtime schedules, NFC tags, or voice commands simply by calling `input_select.select_option` on your playlist and speaker helpers.
 - **Build Your Dashboard Remotes:** Add media player cards alongside your dropdowns or buttons to create clean, unified remotes for phones or tablets.
 - **Pair with Lighting Automations:** For mood and enjoyment while chilling, add lighting automations to your dashboard.
 
@@ -106,10 +105,7 @@ Click the badge below to import this blueprint directly into your Home Assistant
 4. Reload your automations or restart Home Assistant.
 
 ### Method 3: Manual Installation using the Blueprints Dashboard (Easier)
-1. Copy the following URL:
-`
-[https://github.com/ufans123/home-assistant-blueprints/blob/main/spotify_player_speaker_selection.yaml](https://github.com/ufans123/home-assistant-blueprints/blob/main/spotify_player_speaker_selection.yaml)
-`
+1. Copy the following URL: `https://github.com/ufans123/home-assistant-blueprints/blob/main/spotify_player_speaker_selection.yaml`
 2. Navigate to your Home Assistant Blueprints Dashboard UI (Settings > Automations & Scenes > Blueprints).
 3. In the bottom right corner, click on the Import blueprint button.
 4. Paste in the URL and follow the prompts.
