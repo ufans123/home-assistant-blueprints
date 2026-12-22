@@ -4,7 +4,7 @@
 
 > **Version:** 2.0 | **Release Date:** NA | [← Back to Main Blueprints Repository](README.md)
 
-A clean, flexible Spotify automation blueprint for Home Assistant driven by two `input_select` helpers—one for choosing your music (playlists, albums, artists, or tracks) and one for selecting your active speaker or speaker group. Dynamically route playback to any mapped speaker from dashboard dropdowns or quick-action buttons without creating separate automations for every room or playlist.
+A flexible Spotify automation blueprint for Home Assistant driven by two `input_select` helpers—one for choosing your music (playlists, albums, artists, or tracks) and one for selecting your active speaker or speaker group. Dynamically route playback to any mapped speaker from dashboard dropdowns or quick-action buttons without creating separate automations for every room or playlist.
 
 > **Compatibility Note:** This is a new version and is **not compatible with V1**, as the target speaker or speaker group is now chosen dynamically via an `input_select` helper rather than a fixed entity, changing the underlying logic.
 
@@ -64,7 +64,7 @@ Before setting up this blueprint, make sure you have the following ready:
 
 - **Exact Case-Sensitive Matching:** The keys on the left side of both **Speaker / Group Map** and **Media Map** must match the option names in your `input_select` helpers character-for-character (including capitalization and spaces).
 - **Placeholder Option Trick:** Add an unmapped option like `Select an option` as the first entry in your speaker (and/or playlist) `input_select` helper. Because it isn't listed in the map, selecting it won't trigger playback—giving you a clean idle state for your dashboard dropdown.
-- **Using Multiple Music Dropdowns:** If you create multiple automation instances to handle separate dropdown lists while sharing the same speaker helper, consider adding a small companion automation that resets the other playlist dropdowns back to `'Select an option'` whenever one changes, keeping your dashboard clean.
+- **Using Multiple Music Dropdowns:** If you create multiple automation instances to handle separate dropdown lists while sharing the same speaker helper, consider adding a small companion automation that resets the other playlist dropdowns back to `'Select an option'` whenever one changes, keeping your dashboard clean (I will be adding a companion blueprint that does this).
 - **Dashboard Button Setup:** Prefer tap buttons over a dropdown? Use a `horizontal-stack` of standard Button cards, `custom:mushroom-chips-card`, or `custom:lcards-select-menu` calling the `input_select.select_option` action:
   ```yaml
   type: horizontal-stack
@@ -110,3 +110,16 @@ Click the badge below to import this blueprint directly into your Home Assistant
 3. In the bottom right corner, click on the Import blueprint button.
 4. Paste in the URL and follow the prompts.
 
+---
+## Related Links
+| Blueprint | Description | 
+| :--- | :--- | 
+|[Spotify NFC Jukebox with Smart Tracker](https://github.com/ufans123/home-assistant-blueprints/blob/main/spotify-nfc-trigger.md)|Intelligent Spotify jukebox automation for NFC tags featuring smart state management (resumes, pauses, switches/restarts) and an offline/unavailable speaker safety reset.|
+|[Spotify: Play Playlist, Album, or Artist V.1](https://github.com/ufans123/home-assistant-blueprints/blob/main/spotify-dashboard-player.md)|A clean, flexible Spotify automation blueprint for Home Assistant driven by an input_select helper. Link any number of playlists, albums, or artists to dropdown options using a simple key-value Media Map—allowing you to launch and switch music from dashboard dropdowns, quick-action buttons, without creating separate automations for every playlist.|
+---
+
+## Changelog
+
+| Version | Date | Summary of Changes |
+| :--- | :--- | :--- |
+| **v2.0** | NA | Initial release - Replacement for V.1 now using additional Input Select Helper for mapping speaker selection. |
