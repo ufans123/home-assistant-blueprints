@@ -1,0 +1,208 @@
+blueprint:
+  name: "Spotify: Play Playlist, Album, or Artist V2 (Mapped Speakers)"
+  description: >-
+    Dynamically plays Spotify playlists, albums, or artists when an input_select
+    helper changes state. Select another input_select helper to set the active speaker or speaker group.
+
+    (This is a new version and not compatible with version 1 as the speaker/speaker group is now choosen from the helper which changes the logic)
+
+    
+    If you would like to have multiple dropdown lists just create another instance of the automation 
+    and reuse the active speaker in the new automation. 
+    
+    Note: Using this method I have another automation that resets all other input select dropdowns 
+    to the default 'Select an option'. 
+    
+    I will be posting this as a companion blueprint as it makes sense to have only one.
+
+
+    **Version:** v2.0
+  domain: automation
+  source_url: https://github.com/ufans123/home-assistant-blueprints/blob/main/spotify_player_speaker_selection.yaml
+  author: Ufans123
+  input:
+    entities_section:
+      name: Entities & Target Selection
+      icon: mdi:speaker-wireless
+      collapsed: false
+      input:
+        input_select_entity:
+          name: Playlist Input Select Helper
+          description: >-
+            Required: Dashboard dropdown helper (i.e. `Spotify Mood`) that triggers playback when its selected music option changes.
+            This helper should include friendly names of all the Playlists, Albums or Artists
+
+            For example ...
+
+            `Chill`
+
+            `Workout`
+
+          selector:
+            entity:
+              domain: input_select
+        speaker_select_entity:
+          name: Speaker or Group Dropdown Helper
+          description: >-
+            Required: Dashboard dropdown helper where you pick one speaker or group at a time.
+            
+            Using a 'select input helper' create a list of speakers (i.e. `Speaker Choice`).
+            This helper should include friendly names of all the speakers you wish to map. 
+            
+            (Note: a default option like 'Select an option' should be included as the first entry)
+
+            For example ...
+
+            `Select an option`
+            
+            `Living Room`
+
+            `Kitchen`
+
+            `Downstairs`
+          selector:
+            entity:
+              domain: input_select
+        speaker_map:
+          name: Speaker / Group Map
+          description: >-
+            Using the 'Speaker or Group Dropdown Helper', create a list of speakers (i.e. Speaker Choice).
+            This helper should include friendly names of all the speakers you wish to map. 
+            
+            For example ...
+
+            `Living Room`
+
+            `Kitchen`
+
+            `Downstairs`
+
+            Then Map each dropdown option (left) to one media_player entity ID (right)—either
+            a single speaker or a single speaker group entity. 
+            
+            For example ...
+
+            `Living Room: media_player.living_room_speaker`
+
+            `Kitchen: media_player.kitchen_speaker`
+
+            `Downstairs: media_player.downstairs_speaker_group`
+
+            (Just modify the defaults as formatted)
+          default:
+            Living Room: media_player.living_room_speaker
+            Kitchen: media_player.kitchen_speaker
+            Downstairs: media_player.downstairs_speaker_group
+          selector:
+            object:
+
+    media_mapping_section:
+      name: Spotify Media Mapping
+      icon: mdi:spotify
+      collapsed: false
+      input:
+        media_map:
+          name: Media Map
+          description: >-
+            Using the 'Playlist Input Select Helper' list, link each option mapping with a Spotify URL or URI.
+            
+            For example using this format...
+
+            `Chill: https://open.spotify.com/playlist/37i9dQZF1EIhFVhv7b5fKN`
+
+            `Workout: https://open.spotify.com/playlist/2lk6445GUpENJLdDyJFMHJ`
+
+          default:
+            Chill: https://open.spotify.com/playlist/37i9dQZF1EIhFVhv7b5fKN
+            Workout: https://open.spotify.com/playlist/2lk6445GUpENJLdDyJFMHJ
+          selector:
+            object:
+
+    playback_options_section:
+      name: Optional Playback Settings
+      icon: mdi:volume-medium
+      collapsed: true
+      input:
+        initial_volume:
+          name: Initial Starting Volume
+          default: 0
+          selector:
+            number:
+              min: 0
+              max: 1
+              step: 0.05
+              mode: slider
+
+triggers:
+  - trigger: state
+    entity_id: !input input_select_entity
+  - trigger: state
+    entity_id: !input speaker_select_entity
+
+conditions: []
+
+actions:
+  - variables:
+      playlist_helper: !input input_select_entity
+      speaker_helper: !input speaker_select_entity
+      selected_option: "{{ states(playlist_helper) }}"
+      media_map: !input media_map
+      media_uri: "{{ media_map.get(selected_option) }}"
+      speaker_map: !input speaker_map
+      target_player: "{{ speaker_map.get(states(speaker_helper)) }}"
+      prev_player: >
+        {% if trigger.entity_id == speaker_helper and trigger.from_state is not none %}
+          {{ speaker_map.get(trigger.from_state.state) }}
+        {% else %}
+          none
+        {% endif %}
+      start_vol: !input initial_volume
+
+  - condition: template
+    value_template: "{{ media_uri is not none and target_player is defined and target_player | length > 0 }}"
+
+  - action: media_player.media_stop
+    target:
+      entity_id: >
+        {{ ([target_player, prev_player]
+            | reject('equalto', 'none')
+            | reject('equalto', none)
+            | unique
+            | list) }}
+    continue_on_error: true
+
+  - if:
+      - condition: template
+        value_template: >-
+          {{ start_vol | float(0) > 0 and states(target_player) in ['off', 'idle', 'standby'] }}
+    then:
+      - action: media_player.volume_set
+        target:
+          entity_id: "{{ target_player }}"
+        data:
+          volume_level: "{{ start_vol }}"
+        continue_on_error: true
+
+  - action: media_player.play_media
+    target:
+      entity_id: "{{ target_player }}"
+    data:
+      media:
+        media_content_id: "{{ media_uri }}"
+        media_content_type: >
+          {% if media_uri.startswith('spotify:') %}
+            {{ media_uri.split(':')[1] }}
+          {% elif '/playlist/' in media_uri %}
+            playlist
+          {% elif '/album/' in media_uri %}
+            album
+          {% elif '/artist/' in media_uri %}
+            artist
+          {% elif '/track/' in media_uri %}
+            track
+          {% else %}
+            {{ media_uri.split(':')[1] if ':' in media_uri else 'playlist' }}
+          {% endif %}
+        metadata: {}
+
+mode: restart
