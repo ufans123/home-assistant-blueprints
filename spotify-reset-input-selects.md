@@ -7,7 +7,7 @@
 
 A lightweight companion blueprint for Home Assistant that keeps multiple Spotify `input_select` dropdown helpers mutually exclusive. Whenever you select an active option in one monitored dropdown, every other dropdown sharing your reset label automatically resets back to your placeholder option—keeping your dashboard clean without duplicating peer lists inside every playback automation.
 
-> **Companion Note:** Designed to pair cleanly with [Spotify: Play Playlist, Album, or Artist V2 (Mapped Speakers)](spotify_player_speaker_selection.md). Only **one instance** of this companion automation is needed for your entire group of Spotify dropdowns.
+> **Companion Note:** Designed to pair cleanly with [Spotify: Play Playlist, Album, or Artist V2 (Mapped Speakers)](spotify-player-speaker-selection.md). Only **one instance** of this companion automation is needed for your entire group of Spotify dropdowns.
 
 ## Prerequisites
 
