@@ -2,18 +2,18 @@
 
 [![Open your Home Assistant instance and show the blueprint import dialog with a specific blueprint pre-filled.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fufans123%2Fhome-assistant-blueprints%2Fblob%2Fmain%2Fspotify_player_speaker_selection.yaml)
 
-> **Version:** 2.0 | **Release Date:** NA | [← Back to Main Blueprints Repository](README.md)
+> **Version:** 2.0 | **Release Date:** TBD | [← Back to Main Blueprints Repository](README.md)
 
 A flexible Spotify automation blueprint for Home Assistant driven by two `input_select` helpers—one for choosing your music (playlists, albums, artists, or tracks) and one for selecting your active speaker or speaker group. Dynamically route playback to any mapped speaker from dashboard dropdowns or quick-action buttons without creating separate automations for every room or playlist.
 
-> **Compatibility Note:** This is a new version and is **not compatible with V1**, as the target speaker or speaker group is now chosen dynamically via an `input_select` helper rather than a fixed entity, changing the underlying logic.
+> **Compatibility Note:** This is a new version and is **not compatible with V1**, as the target speaker or speaker group is now chosen dynamically via an `input_select` helper rather than a fixed entity.
 
 ## Prerequisites
 
 Before setting up this blueprint, make sure you have the following ready:
 - **Spotify-Capable Media Players:** One or more configured `media_player` entities (individual speakers or speaker groups) capable of playing Spotify URLs/URIs—such as the official [Spotify Integration](https://www.home-assistant.io/integrations/spotify/), Spotcast, Music Assistant, or compatible Cast/smart speakers.
 - **Playlist `input_select` Helper:** A Dropdown (`input_select`) helper created in Home Assistant (**Settings** > **Devices & Services** > **Helpers**) pre-populated with your desired playlist, mood, album, or artist names (e.g., `Chill`, `Workout`).
-- **Speaker `input_select` Helper:** A second Dropdown (`input_select`) helper pre-populated with friendly names for the speakers or speaker groups you want to map (e.g., `Select an option`, `Living Room`, `Kitchen`, `Downstairs`).
+- **Speaker `input_select` Helper:** A second Dropdown (`input_select`) helper pre-populated with friendly names for the speakers or speaker groups you want to map, with your **default speaker listed first** (e.g., `Living Room`, `Kitchen`, `Downstairs`).
 
 ---
 
@@ -30,12 +30,12 @@ Before setting up this blueprint, make sure you have the following ready:
 ## Features
 
 - **Dynamic Speaker & Group Mapping:** Maps a friendly-name `input_select` helper directly to single `media_player` entities or speaker groups via a key-value **Speaker / Group Map**. Changing the speaker automatically stops playback on the previous speaker and starts the selected music on the new target.
-- **Dynamic Media Mapping:** Maps `input_select` options directly to Spotify URLs (`https://open.spotify.com/...`) or URIs (`spotify:...`) using a flexible key-value YAML object—automatically detecting whether the target is a `playlist`, `album`, `artist`, or `track`.
+- **Dynamic Media Mapping:** Maps `input_select` options directly to Spotify URLs (`[https://open.spotify.com/](https://open.spotify.com/)...`) or URIs (`spotify:...`) using a flexible key-value YAML object—automatically detecting whether the target is a `playlist`, `album`, `artist`, or `track`.
 - **No Practical Limits:** Add as many playlists, albums, artists, tracks, or speakers as needed (limited only by Home Assistant's 255-character state length for individual option names).
 - **Non-Intrusive Starting Volume:** Optional baseline volume setting applies *only* when the target speaker is currently `off`, `idle`, or `standby`. Switching playlists or speakers while the target is already active preserves your manual volume adjustments.
-- **Graceful Unmapped Option Handling:** If either the music option or the speaker option does not have a matching entry in its map (such as a `"Select an option"` placeholder), the automation safely exits without errors.
+- **Graceful Unmapped Option Handling:** If either the music option or the speaker option does not have a matching entry in its map (such as a `"Select an option"` placeholder in a music dropdown), the automation safely exits without errors.
 - **Clean Stop & Switch Logic (`mode: restart`):** Automatically sends `media_player.media_stop` to the target player (and the previous player when switching speakers) with `continue_on_error: true` before starting the new stream.
-- **Clean Categorized UI:** Organized into sections (`Entities & Target Selection`, `Spotify Media Mapping`, and `Optional Playback Settings`) with inline descriptions and starter examples.
+- **Clean Categorized UI:** Organized into sections (`Entities & Target Selection`, `Spotify Media Mapping`, and `Optional Playback Settings`) with concise inline descriptions and starter examples.
 - **Behavior Mapping:**
 
   | Event / Speaker State | Action Taken |
@@ -53,7 +53,7 @@ Before setting up this blueprint, make sure you have the following ready:
 | Input | Section | Description | Required? | Default |
 | :--- | :--- | :--- | :--- | :--- |
 | **Playlist Input Select Helper** | Entities & Target Selection | Dashboard dropdown helper (e.g., `Spotify Mood`) that triggers playback when its selected music option changes. | **Yes** | N/A |
-| **Speaker or Group Dropdown Helper** | Entities & Target Selection | Dashboard dropdown helper (e.g., `Speaker Choice`) where you pick one speaker or group at a time. | **Yes** | N/A |
+| **Speaker or Group Dropdown Helper** | Entities & Target Selection | Dashboard dropdown helper (e.g., `Speaker Choice`) where you pick one speaker or group at a time. Put your default speaker first. | **Yes** | N/A |
 | **Speaker / Group Map** | Entities & Target Selection | Key-value pairs mapping each speaker dropdown option (left) to one `media_player` entity ID (right). Keys are case-sensitive. | **Yes** | Starter examples (`Living Room`, `Kitchen`, `Downstairs`) |
 | **Media Map** | Spotify Media Mapping | Key-value pairs (`Option Name: Spotify Link`) linking each playlist `input_select` option to a Spotify URL or URI. Keys are case-sensitive. | **Yes** | Starter examples (`Chill`, `Workout`) |
 | **Initial Starting Volume** | Optional Playback Settings | Optional baseline volume (`0` to `1` in `0.05` steps) applied only when starting playback from an `off`, `idle`, or `standby` state. Set to `0` to disable. | No | `0` |
@@ -63,8 +63,8 @@ Before setting up this blueprint, make sure you have the following ready:
 ## 💡 Important Notes & Pro-Tips
 
 - **Exact Case-Sensitive Matching:** The keys on the left side of both **Speaker / Group Map** and **Media Map** must match the option names in your `input_select` helpers character-for-character (including capitalization and spaces).
-- **Placeholder Option Trick:** Add an unmapped option like `Select an option` as the first entry in your speaker (and/or playlist) `input_select` helper. Because it isn't listed in the map, selecting it won't trigger playback—giving you a clean idle state for your dashboard dropdown.
-- **Using Multiple Music Dropdowns:** If you create multiple automation instances to handle separate dropdown lists while sharing the same speaker helper, consider adding a small companion automation that resets the other playlist dropdowns back to `'Select an option'` whenever one changes, keeping your dashboard clean (I will be adding a companion blueprint that does this).
+- **Placeholder Option Trick (Music Helpers):** Add an unmapped option like `Select an option` as the first entry in your playlist `input_select` helper. Because it isn't listed in the map, selecting it won't trigger playback—giving you a clean idle state for your dashboard dropdown.
+- **Using Multiple Music Dropdowns:** If you create multiple automation instances for separate dropdown lists while sharing the same speaker helper, pair them with a companion reset automation that resets the other playlist dropdowns back to `'Select an option'` whenever one changes, keeping your dashboard clean.
 - **Dashboard Button Setup:** Prefer tap buttons over a dropdown? Use a `horizontal-stack` of standard Button cards, `custom:mushroom-chips-card`, or `custom:lcards-select-menu` calling the `input_select.select_option` action:
   ```yaml
   type: horizontal-stack
@@ -89,6 +89,7 @@ Before setting up this blueprint, make sure you have the following ready:
           entity_id: input_select.spotify_mood
         data:
           option: Workout
+
 - Active Spotify Connect Sessions: If playback ever routes to multiple speakers unexpectedly, check whether your target media player is part of an active speaker group or holding onto a prior Spotify Connect session.
 
 ## Installation
@@ -115,11 +116,11 @@ Click the badge below to import this blueprint directly into your Home Assistant
 | Blueprint | Description | 
 | :--- | :--- | 
 |[Spotify NFC Jukebox with Smart Tracker](https://github.com/ufans123/home-assistant-blueprints/blob/main/spotify-nfc-trigger.md)|Intelligent Spotify jukebox automation for NFC tags featuring smart state management (resumes, pauses, switches/restarts) and an offline/unavailable speaker safety reset.|
-|[Spotify: Play Playlist, Album, or Artist V.1](https://github.com/ufans123/home-assistant-blueprints/blob/main/spotify-dashboard-player.md)|A clean, flexible Spotify automation blueprint for Home Assistant driven by an input_select helper. Link any number of playlists, albums, or artists to dropdown options using a simple key-value Media Map—allowing you to launch and switch music from dashboard dropdowns, quick-action buttons, without creating separate automations for every playlist.|
+|[Spotify: Play Playlist, Album, or Artist V.1](https://github.com/ufans123/home-assistant-blueprints/blob/main/spotify-dashboard-player.md)|A clean, flexible Spotify automation blueprint for Home Assistant driven by an input_select helper. Link any number of playlists, albums, or artists to dropdown options using a simple key-value Media Map.|
 ---
 
 ## Changelog
 
 | Version | Date | Summary of Changes |
 | :--- | :--- | :--- |
-| **v2.0** | NA | Initial release - Replacement for V.1 now using additional Input Select Helper for mapping speaker selection. |
+| **v2.0** | TBD | Initial release – Replacement for V1 now using an additional input_select helper for mapped speaker selection. |
