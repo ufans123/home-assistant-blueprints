@@ -1,5 +1,5 @@
 # Spotify Companion: Reset Other Input Selects
-**(companion for Spotify: Play Playlist, Album, or Artist V2)**
+**Companion for Spotify: Play Playlist, Album, or Artist V2 (Mapped Speakers)**
 
 [![Open your Home Assistant instance and show the blueprint import dialog with a specific blueprint pre-filled.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fufans123%2Fhome-assistant-blueprints%2Fblob%2Fmain%2Fspotify_reset_input_selects.yaml)
 
@@ -81,7 +81,7 @@ Click the badge below to import this blueprint directly into your Home Assistant
 
 | Blueprint | Description |
 | :--- | :--- |
-| [Spotify: Play Playlist, Album, or Artist V2 (Mapped Speakers)](https://github.com/ufans123/home-assistant-blueprints/blob/main/spotify_player_speaker_selection.md) | Play Spotify playlists, albums, or artists driven by two `input_select` helpers—one for music selection and one for mapped speaker or speaker group selection. |
+| [Spotify: Play Playlist, Album, or Artist V2 (Mapped Speakers)](https://github.com/ufans123/home-assistant-blueprints/blob/main/spotify-player-speaker-selection.md) | Play Spotify playlists, albums, or artists driven by two `input_select` helpers—one for music selection and one for mapped speaker or speaker group selection. |
 | [Spotify: Play Playlist, Album, or Artist V.1](https://github.com/ufans123/home-assistant-blueprints/blob/main/spotify-dashboard-player.md) | A clean, flexible Spotify automation blueprint for Home Assistant driven by an `input_select` helper. Link any number of playlists, albums, or artists to dropdown options using a simple key-value Media Map. |
 
 ---
