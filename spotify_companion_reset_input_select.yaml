@@ -1,0 +1,101 @@
+blueprint:
+  name: "Spotify Companion: Reset Other Input Selects on Change"
+  description: >-
+    Keeps your Spotify dashboard dropdowns mutually exclusive. Whenever you pick
+    an option in one monitored `input_select`, every other helper sharing your
+    reset label automatically resets back to the placeholder option.
+
+
+    Setup checklist:
+
+    1. Add the exact same placeholder option (e.g., `Select an option`) to every Spotify `input_select` helper.
+
+    2. Create a Home Assistant label (default: `Spotify Select`) in **Settings → Labels** and assign it to every helper that should be reset together.
+    
+    3. Select the helpers below that should trigger a reset when changed.
+
+
+    **Version:** v1.0
+
+  domain: automation
+  source_url: https://github.com/ufans123/home-assistant-blueprints/blob/main/spotify_companion_reset_input_select.yaml
+  author: Ufans123
+  input:
+    # -------------------------------------------------------------------------
+    # Section 1: Entities to Monitor
+    # -------------------------------------------------------------------------
+    entity_settings:
+      name: 1. Helpers That Trigger a Reset
+      icon: mdi:playlist-music
+      description: >-
+        Pick the dropdowns that should clear the others whenever you select a
+        new option.
+      collapsed: false
+      input:
+        monitored_entities:
+          name: Monitored Spotify Input Selects
+          description: >-
+            Add every Spotify `input_select` helper (Mood, Radio, Top Mixes, Artist, etc.) 
+            that should reset to the `Default / Idle Option` when any of the rest of the helpers when changed.
+
+          selector:
+            entity:
+              domain: input_select
+              multiple: true
+
+    # -------------------------------------------------------------------------
+    # Section 2: Reset Targeting & Placeholder Value
+    # -------------------------------------------------------------------------
+    reset_settings:
+      name: 2. Reset Label & Placeholder Option
+      icon: mdi:tag-multiple
+      description: >-
+        Define which helpers get reset and the exact placeholder text used to
+        represent "nothing selected."
+      collapsed: false
+      input:
+        reset_label:
+          name: Reset Label Name
+          description: >-
+            Exact name of the Home Assistant label (Settings → Labels) assigned
+            to all helpers in this reset group. Any helper with this label—except
+            the one that just changed—will be reset.
+          default: Spotify Select
+          selector:
+            text:
+
+        default_option:
+          name: Default / Idle Option
+          description: >-
+            Exact, case-sensitive text of the placeholder option inside each
+            helper (e.g., `Select an option`). Changes *to* this option are
+            ignored to prevent reset loops.
+          default: Select an option
+          selector:
+            text:
+
+triggers:
+  - trigger: state
+    entity_id: !input monitored_entities
+
+conditions: []
+
+actions:
+  - variables:
+      default_option: !input default_option
+      reset_label: !input reset_label
+      targets: >
+        {{ label_entities(reset_label)
+           | reject('equalto', trigger.entity_id)
+           | list }}
+  - condition: template
+    value_template: "{{ trigger.to_state.state != default_option }}"
+  - condition: template
+    value_template: "{{ targets | count > 0 }}"
+  - action: input_select.select_option
+    target:
+      entity_id: "{{ targets }}"
+    data:
+      option: "{{ default_option }}"
+
+mode: single
