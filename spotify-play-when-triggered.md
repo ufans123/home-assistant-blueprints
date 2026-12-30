@@ -1,7 +1,7 @@
 # Spotify Play Media on Triggers
 
 [![Open your Home Assistant instance and show the blueprint import dialog with a specific blueprint pre-filled.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fufans123%2Fhome-assistant-blueprints%2Fblob%2Fmain%2Fspotify_play_when_triggered.yaml)
-> **Version:** 1.0 | **Initial release:** TBD | [← Back to Main Blueprints Repository](README.md)
+> **Version:** 1.0 | **Initial release:** 2026-12-30 | [← Back to Main Blueprints Repository](README.md)
 
 A flexible Spotify automation blueprint for Home Assistant that plays any Spotify track, playlist, album, or artist on a target media player when one or more configured triggers fire. Automatically parses Spotify share links (stripping `?si=` tracking parameters and regional prefixes) and includes built-in protection against interrupting music that is already playing.
 
@@ -78,4 +78,4 @@ Click the badge below to import this blueprint directly into your Home Assistant
 
 | Version | Date | Summary of Changes |
 | :--- | :--- | :--- |
-| **v1.0** | TBD | Initial release |
+| **v1.0** | 2026-12-30 | Initial release |
