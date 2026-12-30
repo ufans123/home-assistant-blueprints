@@ -1,0 +1,75 @@
+blueprint:
+  name: Play Spotify Media on Triggers
+  description: >-
+    Plays a Spotify track, playlist, album, or artist on a media player when one or more configured triggers fire.
+
+    **Version:** v1.0
+  domain: automation
+  source_url: https://github.com/ufans123/home-assistant-blueprints/blob/main/spotify_play_when_triggered.yaml
+  author: Ufans123
+  input:
+    custom_triggers:
+      name: Triggers
+      description: >-
+        Add one or more triggers (e.g., switch/light turning on, motion detected,
+        time of day, button press, or zone entry) to start playback.
+      selector:
+        trigger:
+    target_speaker:
+      name: Media Player
+      description: The speaker or media player to play the Spotify media on.
+      selector:
+        entity:
+          domain: media_player
+    spotify_url:
+      name: Spotify URL
+      description: >-
+        The Spotify URL of the track, playlist, album, or artist
+        (e.g., https://open.spotify.com/playlist/37i9dQZF1EIdzR5hon4RLm).
+      default: https://open.spotify.com/playlist/37i9dQZF1EIdzR5hon4RLm
+      selector:
+        text:
+    skip_if_playing:
+      name: Do Not Interrupt Active Playback
+      description: >-
+        When enabled, the automation will not start or restart playback if the
+        target media player is already playing.
+      default: true
+      selector:
+        boolean:
+
+triggers: !input custom_triggers
+
+conditions:
+  - condition: template
+    value_template: >-
+      {{ not skip_if_playing_input or not is_state(target_speaker_input, 'playing') }}
+
+actions:
+  - variables:
+      raw_url: !input spotify_url
+      # Strip tracking parameters (e.g., ?si=...) and regional prefixes (e.g., /intl-en/)
+      clean_url: >-
+        {{ raw_url.split('?')[0].strip() | regex_replace('/intl-[^/]+/', '/') }}
+      media_type: >-
+        {% if 'spotify.com/' in clean_url %}
+          {{ clean_url.split('spotify.com/')[1].split('/')[0] }}
+        {% elif clean_url.startswith('spotify:') %}
+          {{ clean_url.split(':')[1] }}
+        {% else %}
+          track
+        {% endif %}
+  - action: media_player.play_media
+    target:
+      entity_id: !input target_speaker
+    data:
+      media:
+        media_content_id: "{{ clean_url }}"
+        media_content_type: "{{ media_type }}"
+        metadata: {}
+
+mode: single
+
+variables:
+  skip_if_playing_input: !input skip_if_playing
+  target_speaker_input: !input target_speaker
