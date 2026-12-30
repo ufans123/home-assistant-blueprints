@@ -1,5 +1,5 @@
 blueprint:
-  name: "Spotify: Play Playlist, Album, or Artist"
+  name: "Spotify: Play Playlist, Album, or Artist V.1"
   description: >-
     Dynamically plays Spotify playlists, albums, or artists when an input_select
     helper changes state.
