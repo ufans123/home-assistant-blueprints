@@ -61,7 +61,7 @@ Click the badge below to import this blueprint directly into your Home Assistant
 
 [![Open your Home Assistant instance and show the blueprint import dialog with a specific blueprint pre-filled.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fufans123%2Fhome-assistant-blueprints%2Fblob%2Fmain%2Fspotify_play_when_triggered.yaml)
 ### Method 2: Manual Installation
-1. Download or clone the raw YAML file from this repository: [`spotify_play_when_triggered.yaml`](https://github.com)
+1. Download or clone the raw YAML file from this repository: [spotify_play_when_triggered.yaml](https://github.com/ufans123/home-assistant-blueprints/blob/main/spotify_play_when_triggered.yaml)
 2. In your Home Assistant configuration directory, navigate to your blueprints folder (e.g., `config/blueprints/automation/ufans123/`).
 3. Paste the code into a file named `spotify_play_when_triggered.yaml`.
 4. Reload your automations or restart Home Assistant.
