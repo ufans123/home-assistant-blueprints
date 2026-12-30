@@ -42,7 +42,7 @@ Before setting up this blueprint, make sure you have the following ready:
 | :--- | :--- | :--- | :--- |
 | **Triggers** | One or more Home Assistant triggers (e.g., switch/light turning on, motion detected, time of day, button press, or zone entry) that initiate playback. | **Yes** | N/A |
 | **Media Player** | The target `media_player` entity or speaker where the Spotify audio will play. | **Yes** | N/A |
-| **Spotify URL** | The Spotify web URL (or `spotify:` URI) of the track, playlist, album, or artist to play (browse via [open.spotify.com](https://open.spotify.com)). Tracking parameters like `?si=...` are stripped automatically. | **Yes** | `https://spotify.com` |
+| **Spotify URL** | The Spotify web URL (or `spotify:` URI) of the track, playlist, album, or artist to play (browse via [open.spotify.com](https://open.spotify.com)). Tracking parameters like `?si=...` are stripped automatically. | **Yes** | `https://open.spotify.com/...` |
 | **Do Not Interrupt Active Playback** | When enabled, prevents the automation from starting or restarting playback if the target media player is already in the `'playing'` state. | No | `true` |
 
 ---
