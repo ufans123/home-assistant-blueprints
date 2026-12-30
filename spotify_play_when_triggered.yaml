@@ -25,6 +25,7 @@ blueprint:
       name: Spotify URL
       description: >-
         The Spotify URL of the track, playlist, album, or artist
+        
         (e.g., https://open.spotify.com/playlist/37i9dQZF1EIdzR5hon4RLm).
       default: https://open.spotify.com/playlist/37i9dQZF1EIdzR5hon4RLm
       selector:
