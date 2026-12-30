@@ -1,4 +1,4 @@
-# Play Spotify Media on Triggers
+# Spotify Play Media on Triggers
 
 [![Open your Home Assistant instance and show the blueprint import dialog with a specific blueprint pre-filled.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fufans123%2Fhome-assistant-blueprints%2Fblob%2Fmain%2Fspotify_play_when_triggered.yaml)
 > **Version:** 1.0 | **Initial release:** TBD | [← Back to Main Blueprints Repository](README.md)
